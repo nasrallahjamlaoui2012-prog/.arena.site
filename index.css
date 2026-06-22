@@ -1,0 +1,30 @@
+import { Users, Brain, Zap, Globe } from 'lucide-react';
+
+const stats = [
+  { icon: Users, value: '50K+', label: 'Utilisateurs Actifs', suffix: '' },
+  { icon: Brain, value: '10B+', label: 'Paramètres du Modèle', suffix: '' },
+  { icon: Zap, value: '99.9', label: 'Disponibilité', suffix: '%' },
+  { icon: Globe, value: '100+', label: 'Langues Supportées', suffix: '' },
+];
+
+export default function Stats() {
+  return (
+    <section className="relative py-16">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center group">
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 mb-4 group-hover:bg-violet-500/20 transition-colors duration-300">
+                <stat.icon className="w-6 h-6 text-violet-400" />
+              </div>
+              <div className="text-3xl md:text-4xl font-black text-gradient mb-1">
+                {stat.value}{stat.suffix}
+              </div>
+              <div className="text-sm text-gray-500">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
